@@ -1,0 +1,31 @@
+# Visualization macro for Positron-Iron Spectrometer simulation
+
+/run/initialize
+/vis/open OGL 800x800-0+0
+/vis/viewer/set/background white
+
+/vis/drawVolume
+/vis/viewer/set/style s
+/vis/viewer/set/hiddenEdge 1
+/vis/scene/add/trajectories
+/vis/scene/add/axes 0 0 0 1 m
+
+#/vis/modeling/trajectories/create/drawByCharge
+#/vis/modeling/trajectories/drawByCharge-0/set e+ red
+#/vis/modeling/trajectories/drawByCharge-0/set e- blue
+
+#/vis/viewer/set/picking on
+#/vis/trajectory/set/lineWidth 3
+#/vis/trajectory/set/lineStyle solid
+
+/vis/viewer/set/upVector 1 0 0
+/vis/viewer/set/viewpointThetaPhi 90 90
+/vis/viewer/zoom 2.5
+/vis/viewer/panTo 2.5 0 m
+
+/vis/verbose 1
+/tracking/verbose 0
+/event/verbose 0
+
+/run/initialize
+/run/beamOn 5

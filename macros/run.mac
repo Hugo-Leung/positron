@@ -1,0 +1,21 @@
+# Batch-mode macro (no visualization); main.cc supplies /run/beamOn <N>
+
+/run/initialize
+
+# Default seeds (can be overridden via CLI --seed1/--seed2)
+/random/setSeeds 12345 67890
+
+# Physics processes listing (QA)
+/process/list
+
+# EM verbosity options
+/process/em/verbose 0
+
+# Production cuts (example)
+/run/setCut 1 mm
+
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# NOTE: Do NOT put /run/beamOn here. main.cc will call /run/beamOn <N>.
